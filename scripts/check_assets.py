@@ -23,8 +23,8 @@ MIN_INFINITE_DURATION_SECONDS = 6.0
 MIN_FONT_SIZE = 9.5
 
 EXPECTED_SPECS: dict[str, tuple[int, int]] = {
-    "hero": (840, 336),
-    "cases": (840, 278),
+    "hero": (840, 384),
+    "about-cql": (840, 346),
     "footer": (840, 56),
     "nav-live-session": (174, 30),
     "nav-detection-rules": (174, 30),
@@ -273,6 +273,8 @@ def _check_single_svg(mod: str, theme: str, expected_w: int, expected_h: int) ->
             violations.append(f"{rel}: banned inline event handler pattern detected")
     if "javascript:" in content.lower():
         violations.append(f"{rel}: banned 'javascript:' URI detected")
+    if "紅姫" in content or "benihime" in content.lower():
+        violations.append(f"{rel}: profile-only Benihime/紅姫 motif must not appear in CrowdStrike-Knowledge-Base")
 
     sanitized_ns = ALLOWED_XMLNS_RE.sub("", content)
     if URL_SCHEME_RE.search(sanitized_ns):

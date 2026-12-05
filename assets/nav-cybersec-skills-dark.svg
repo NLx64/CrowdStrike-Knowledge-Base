@@ -12,7 +12,7 @@
   <rect x="1" y="1" width="2.5" height="28" rx="0" fill="#ECE6D6" />
   <path d="M 169 1.5 L 172.5 1.5 L 172.5 5 M 169 28.5 L 172.5 28.5 L 172.5 25" fill="none" stroke="#6A655B" stroke-width="0.7" />
   <g aria-hidden="true">
-    <rect x="10.8" y="12.3" width="5.4" height="5.4" fill="#ECE6D6" />
+    <rect x="10.8" y="12.3" width="5.4" height="5.4" rx="0" fill="#ECE6D6" />
     <line x1="146" y1="7" x2="146" y2="23" stroke="#2E2B26" stroke-width="0.7" />
   </g>
   <text x="23" y="18.4" class="t-mono" font-size="10" font-weight="700" letter-spacing="0.55" fill="#ECE6D6">CYBERSEC-SKILLS</text>

@@ -4,7 +4,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="CrowdStrike NG-SIEM Knowledge Base — Production Falcon LogScale CQL detections and lookups" src="./assets/hero-dark.svg" width="840" height="336" />
+    <img alt="CrowdStrike NG-SIEM Knowledge Base — Polar Azimuth Threat Interceptor &amp; Falcon LogScale CQL Compass" src="./assets/hero-dark.svg" width="840" height="384" />
   </picture>
 </p>
 
@@ -12,19 +12,19 @@
   <a href="#live-session"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-live-session-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-live-session-light.svg" /><img alt="LIVE SESSION — Casos CQL demonstrados" src="./assets/nav-live-session-dark.svg" width="174" height="30" /></picture></a>&nbsp;<a href="#regras-de-detecção"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-detection-rules-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-detection-rules-light.svg" /><img alt="DETECTION RULES — Endpoint, Identity e Network" src="./assets/nav-detection-rules-dark.svg" width="174" height="30" /></picture></a> <a href="#arquivos-de-lookup"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-lookups-csv-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-lookups-csv-light.svg" /><img alt="LOOKUPS CSV — Enriquecimento de eventos" src="./assets/nav-lookups-csv-dark.svg" width="174" height="30" /></picture></a>&nbsp;<a href="#como-usar"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-como-usar-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-como-usar-light.svg" /><img alt="COMO USAR — Pré-requisitos e implementação" src="./assets/nav-como-usar-dark.svg" width="174" height="30" /></picture></a>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/cases-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/cases-light.svg" />
-    <img alt="CrowdStrike NG-SIEM 3-Panel Detection Triptych — Case 01 T1133, Case 02 T1078, Case 03 T1547.001" src="./assets/cases-dark.svg" width="840" height="278" />
-  </picture>
-</p>
-
 </div>
 
 ## Sobre este Repositório
 
-Este repositório é uma **central de conhecimento** dedicada ao **CrowdStrike Falcon NG-SIEM**, contendo regras de detecção avançadas escritas em **CrowdStrike Query Language (CQL)** e arquivos de lookup para enriquecimento de eventos. O conteúdo foi desenvolvido com foco em cenários reais de **threat hunting** e **detection engineering**.
+Este repositório é uma **central de conhecimento** dedicada ao **CrowdStrike Falcon NG-SIEM**, contendo regras de detecção avançadas escritas em **CrowdStrike Query Language (CQL)** e arquivos de lookup para enriquecimento de eventos. O conteúdo foi desenvolvido com foco em cenários reais de **threat hunting** e **detection engineering**, combinando `ioc:lookup()`, `match("user-agent-blacklist.csv")` e padrões cirúrgicos `RunMRU` para transformar ruído bruto em alertas acionáveis para o SOC.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/about-cql-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/about-cql-light.svg" />
+    <img alt="Anatomia de Execução CQL ao Vivo — Pipe-Flow Dissector em 5 estágios e Filtro Sinal/Ruído Falcon LogScale" src="./assets/about-cql-dark.svg" width="840" height="346" />
+  </picture>
+</p>
 
 ### Destaques
 
@@ -170,7 +170,7 @@ Este projeto está licenciado sob a [MIT License](LICENSE).
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-    <img alt="NLx64 Research Lab — CrowdStrike NG-SIEM Knowledge Base Footer" src="./assets/footer-dark.svg" width="840" height="56" />
+    <img alt="NLx64 — CrowdStrike NG-SIEM Knowledge Base · LogScale CQL Footer" src="./assets/footer-dark.svg" width="840" height="56" />
   </picture>
 </p>
 
