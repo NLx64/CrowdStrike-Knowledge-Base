@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="336" viewBox="0 0 840 336" role="img" aria-label="CrowdStrike NG-SIEM Knowledge Base — Falcon LogScale CQL Detection Pipeline">
+  <title>CrowdStrike NG-SIEM Knowledge Base — Falcon LogScale CQL Detection Pipeline</title>
+  <desc>Architectural CAD schematic of the CrowdStrike Falcon NG-SIEM CQL correlation pipeline mapping VPN, Entra ID, and Falcon EDR telemetry to MITRE ATT&amp;CK techniques T1133, T1078, and T1547.001.</desc>
+  <style><![CDATA[
+.t-sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .t-display { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums; }
+@keyframes coreOrbit {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes packetFlow {
+        from { stroke-dashoffset: 100; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes lockBeamCycle {
+        0%, 10% { stroke-dashoffset: 100; opacity: 0.15; }
+        26%, 35% { stroke-dashoffset: 0; opacity: 1; }
+        66% { stroke-dashoffset: 0; opacity: 0.72; }
+        82%, 100% { stroke-dashoffset: 100; opacity: 0.15; }
+      }
+      @keyframes impactSnap {
+        0%, 24% { opacity: 0.18; transform: scale(0.76) rotate(0deg); }
+        27% { opacity: 1; transform: scale(1.22) rotate(9deg); }
+        33% { opacity: 0.96; transform: scale(1.12) rotate(9deg); }
+        42%, 66% { opacity: 0.62; transform: scale(1) rotate(0deg); }
+        80%, 100% { opacity: 0.18; transform: scale(0.76) rotate(0deg); }
+      }
+      @keyframes coreDatumPulse {
+        0%, 100% { opacity: 0.35; transform: scale(0.94); }
+        48% { opacity: 0.92; transform: scale(1.08); }
+      }
+      @keyframes calloutLeaderDraw {
+        from { stroke-dashoffset: 100; opacity: 0.1; }
+        to { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes calloutTextIn {
+        from { opacity: 0; transform: translateX(-5px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes liveDotPulse {
+        0%, 100% { opacity: 0.42; }
+        50% { opacity: 1; }
+      }
+      .core-orbit {
+        transform-box: fill-box;
+        transform-origin: center center;
+        animation: coreOrbit 22s linear infinite;
+      }
+      .core-datum {
+        transform-box: fill-box;
+        transform-origin: center center;
+        animation: coreDatumPulse 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      .sig-fast {
+        animation: packetFlow 6.5s linear infinite;
+      }
+      .sig-mid {
+        animation: packetFlow 8.0s linear -2.2s infinite;
+      }
+      .sig-slow {
+        animation: packetFlow 10.5s linear -3.6s infinite;
+      }
+      .lock-beam {
+        stroke-dashoffset: 100;
+        animation: lockBeamCycle 9.0s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      .impact-reticle {
+        transform-box: fill-box;
+        transform-origin: center center;
+        animation: impactSnap 9.0s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+      .callout-leader {
+        stroke-dashoffset: 0;
+        animation: calloutLeaderDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .callout-copy {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: calloutTextIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .live-dot {
+        animation: liveDotPulse 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .core-orbit,
+        .core-datum,
+        .impact-reticle,
+        .callout-copy {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .sig-fast,
+        .sig-mid,
+        .sig-slow,
+        .lock-beam,
+        .callout-leader {
+          opacity: 0.85 !important;
+          stroke-dashoffset: 0 !important;
+        }
+        .live-dot {
+          opacity: 1 !important;
+        }
+      }
+  ]]></style>
+  <defs>
+    <clipPath id="hero-draft-zone">
+      <rect x="28" y="44" width="784" height="192" />
+    </clipPath>
+    <pattern id="hero-hatch-sage" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4.5" stroke="#5A7D6A" stroke-width="0.65" opacity="0.58" />
+    </pattern>
+    <pattern id="hero-hatch-light" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#CFC8B8" stroke-width="0.55" opacity="0.28" />
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="840" height="336" rx="0" fill="#151412" />
+  <rect x="0.5" y="0.5" width="839" height="335" rx="0" fill="none" stroke="#23211D" stroke-width="1" />
+  <g aria-hidden="true">
+    <circle cx="12" cy="12" r="2.6" fill="none" stroke="#46423A" stroke-width="0.7" />
+    <path d="M 7.0 12 L 17.0 12 M 12 7.0 L 12 17.0" stroke="#46423A" stroke-width="0.7" />
+    <circle cx="828" cy="12" r="2.6" fill="none" stroke="#46423A" stroke-width="0.7" />
+    <path d="M 823.0 12 L 833.0 12 M 828 7.0 L 828 17.0" stroke="#46423A" stroke-width="0.7" />
+    <circle cx="12" cy="324" r="2.6" fill="none" stroke="#46423A" stroke-width="0.7" />
+    <path d="M 7.0 324 L 17.0 324 M 12 319.0 L 12 329.0" stroke="#46423A" stroke-width="0.7" />
+    <circle cx="828" cy="324" r="2.6" fill="none" stroke="#46423A" stroke-width="0.7" />
+    <path d="M 823.0 324 L 833.0 324 M 828 319.0 L 828 329.0" stroke="#46423A" stroke-width="0.7" />
+  </g>
+  <g aria-label="Plate Header">
+    <text x="28" y="30" class="t-mono" font-size="10" letter-spacing="0.8" fill="#6E695E">FIG. 01  ·  FALCON LOGSCALE CQL</text>
+    <text x="420" y="32" text-anchor="middle" class="t-display" font-size="15.5" font-weight="700" letter-spacing="4.6" fill="#ECE6D6">CROWDSTRIKE KB</text>
+    <rect x="670" y="17.0" width="74" height="20.0" rx="3" fill="none" stroke="#2E2B26" stroke-width="0.85" />
+    <text x="707" y="30.4" text-anchor="middle" class="t-mono" font-size="10" fill="#B8B0A0">[NG-SIEM]</text>
+    <rect x="750" y="17.0" width="66" height="20.0" rx="3" fill="none" stroke="#2E2B26" stroke-width="0.85" />
+    <text x="783" y="30.4" text-anchor="middle" class="t-mono" font-size="10" fill="#B8B0A0">[ATT&amp;CK]</text>
+  </g>
+  <g clip-path="url(#hero-draft-zone)" aria-hidden="true">
+    <line x1="36" y1="142.0" x2="804" y2="142.0" stroke="#34312B" stroke-width="0.5" opacity="0.65" />
+    <line x1="420.0" y1="54" x2="420.0" y2="232" stroke="#34312B" stroke-width="0.5" opacity="0.55" />
+    <circle cx="420.0" cy="142.0" r="94" fill="none" stroke="#34312B" stroke-width="0.55" stroke-dasharray="3 5" />
+    <line x1="188" y1="86" x2="600" y2="198" stroke="#34312B" stroke-width="0.45" stroke-dasharray="3 6" opacity="0.6" />
+    <line x1="188" y1="198" x2="600" y2="86" stroke="#34312B" stroke-width="0.45" stroke-dasharray="3 6" opacity="0.6" />
+      <line x1="56" y1="140.0" x2="56" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="104" y1="140.0" x2="104" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="152" y1="140.0" x2="152" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="200" y1="140.0" x2="200" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="248" y1="140.0" x2="248" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="296" y1="140.0" x2="296" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="344" y1="140.0" x2="344" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="392" y1="140.0" x2="392" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="440" y1="140.0" x2="440" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="488" y1="140.0" x2="488" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="536" y1="140.0" x2="536" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="584" y1="140.0" x2="584" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="632" y1="140.0" x2="632" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="680" y1="140.0" x2="680" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="728" y1="140.0" x2="728" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+      <line x1="776" y1="140.0" x2="776" y2="144.0" stroke="#34312B" stroke-width="0.55" opacity="0.7" />
+    <g class="core-orbit">
+      <circle cx="420.0" cy="142.0" r="72.0" fill="none" stroke="#6A655B" stroke-width="0.65" stroke-dasharray="4 6" stroke-opacity="0.75" />
+      <path d="M 420.0 65.5 L 420.0 74.5 M 420.0 209.5 L 420.0 218.5 M 343.5 142.0 L 352.5 142.0 M 487.5 142.0 L 496.5 142.0" stroke="#6A655B" stroke-width="0.85" stroke-opacity="0.82" />
+    </g>
+    <text x="420.0" y="58" text-anchor="middle" class="t-mono" font-size="9.5" letter-spacing="0.7" fill="#6E695E">LOGSCALE CORRELATION PIPELINE  ·  x 0420 y 0142</text>
+  </g>
+  <g aria-label="Telemetry Signal Conduits">
+    <path d="M 190.4 86 L 266 86 L 302 118 L 378 118" fill="none" stroke="#6A655B" stroke-width="0.85" stroke-opacity="0.72" />
+    <path class="sig-fast" d="M 190.4 86 L 266 86 L 302 118 L 378 118" pathLength="100" fill="none" stroke="#C94A38" stroke-width="1.65" stroke-linecap="round" stroke-dasharray="14 86" />
+    <rect x="264.0" y="84.0" width="4.0" height="4.0" fill="#151412" stroke="#6A655B" stroke-width="0.8" />
+    <path d="M 190.4 142 L 364 142" fill="none" stroke="#6A655B" stroke-width="0.85" stroke-opacity="0.72" />
+    <path class="sig-mid" d="M 190.4 142 L 364 142" pathLength="100" fill="none" stroke="#6A907A" stroke-width="1.65" stroke-linecap="round" stroke-dasharray="14 86" />
+    <rect x="264.0" y="140.0" width="4.0" height="4.0" fill="#151412" stroke="#6A655B" stroke-width="0.8" />
+    <path d="M 190.4 198 L 266 198 L 302 166 L 378 166" fill="none" stroke="#6A655B" stroke-width="0.85" stroke-opacity="0.72" />
+    <path class="sig-slow" d="M 190.4 198 L 266 198 L 302 166 L 378 166" pathLength="100" fill="none" stroke="#5A7EA6" stroke-width="1.65" stroke-linecap="round" stroke-dasharray="14 86" />
+    <rect x="264.0" y="196.0" width="4.0" height="4.0" fill="#151412" stroke="#6A655B" stroke-width="0.8" />
+  </g>
+  <g aria-label="Telemetry Emitters">
+    <line x1="34" y1="86" x2="34" y2="198" stroke="#46423A" stroke-width="0.6" />
+    <path d="M 34 86 L 40 86 M 34 142 L 40 142 M 34 198 L 40 198" stroke="#46423A" stroke-width="0.6" />
+    <rect x="42" y="67.0" width="146" height="38" rx="0" fill="#191815" stroke="#46423A" stroke-width="0.95" />
+    <rect x="42" y="67.0" width="2.5" height="38" rx="0" fill="#C94A38" />
+    <polygon points="54.0,76.5 56.8,82.0 51.2,82.0" fill="#C94A38" />
+    <text x="63" y="82.5" class="t-mono" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#ECE6D6">VPN</text>
+    <text x="180" y="82.2" text-anchor="end" class="t-mono" font-size="9.5" fill="#6E695E">SRC-01</text>
+    <text x="51" y="97.2" class="t-mono" font-size="9.5" fill="#7A7468">Checkpoint · Connectra</text>
+    <rect x="186" y="83.8" width="4.4" height="4.4" fill="#151412" stroke="#C94A38" stroke-width="0.95" />
+    <rect x="42" y="123.0" width="146" height="38" rx="0" fill="#191815" stroke="#46423A" stroke-width="0.95" />
+    <rect x="42" y="123.0" width="2.5" height="38" rx="0" fill="#6A907A" />
+    <rect x="51.2" y="132.4" width="5.5" height="5.5" fill="#6A907A" />
+    <text x="63" y="138.5" class="t-mono" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#ECE6D6">ENTRA ID</text>
+    <text x="180" y="138.2" text-anchor="end" class="t-mono" font-size="9.5" fill="#6E695E">SRC-02</text>
+    <text x="51" y="153.2" class="t-mono" font-size="9.5" fill="#7A7468">Sign-In · MFA · UA-CSV</text>
+    <rect x="186" y="139.8" width="4.4" height="4.4" fill="#151412" stroke="#6A907A" stroke-width="0.95" />
+    <rect x="42" y="179.0" width="146" height="38" rx="0" fill="#191815" stroke="#46423A" stroke-width="0.95" />
+    <rect x="42" y="179.0" width="2.5" height="38" rx="0" fill="#5A7EA6" />
+    <circle cx="54.0" cy="191.2" r="2.8" fill="#5A7EA6" />
+    <text x="63" y="194.5" class="t-mono" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#ECE6D6">EDR SENSOR</text>
+    <text x="180" y="194.2" text-anchor="end" class="t-mono" font-size="9.5" fill="#6E695E">SRC-03</text>
+    <text x="51" y="209.2" class="t-mono" font-size="9.5" fill="#7A7468">Falcon · RunMRU Reg</text>
+    <rect x="186" y="195.8" width="4.4" height="4.4" fill="#151412" stroke="#5A7EA6" stroke-width="0.95" />
+  </g>
+  <g aria-label="Hexagonal CQL Correlation Engine">
+    <polygon points="482.0,142.0 451.0,195.7 389.0,195.7 358.0,142.0 389.0,88.3 451.0,88.3" fill="none" stroke="#34312B" stroke-width="0.65" stroke-dasharray="3 3.5" />
+    <polygon points="476.0,142.0 448.0,190.5 392.0,190.5 364.0,142.0 392.0,93.5 448.0,93.5" fill="#151412" fill-opacity="0.94" stroke="none" />
+    <polygon points="420.0,142.0 392.0,93.5 448.0,93.5" fill="url(#hero-hatch-sage)" stroke="none" />
+    <polygon points="420.0,142.0 448.0,190.5 392.0,190.5" fill="url(#hero-hatch-sage)" opacity="0.72" stroke="none" />
+    <polygon points="420.0,142.0 392.0,190.5 364.0,142.0" fill="url(#hero-hatch-light)" stroke="none" />
+    <line x1="420.0" y1="142.0" x2="476.0" y2="142.0" stroke="#6A655B" stroke-width="0.8" />
+    <line x1="420.0" y1="142.0" x2="448.0" y2="190.5" stroke="#34312B" stroke-width="0.65" stroke-dasharray="3 3" />
+    <line x1="420.0" y1="142.0" x2="392.0" y2="190.5" stroke="#6A655B" stroke-width="0.8" />
+    <line x1="420.0" y1="142.0" x2="364.0" y2="142.0" stroke="#34312B" stroke-width="0.65" stroke-dasharray="3 3" />
+    <line x1="420.0" y1="142.0" x2="392.0" y2="93.5" stroke="#6A655B" stroke-width="0.8" />
+    <line x1="420.0" y1="142.0" x2="448.0" y2="93.5" stroke="#34312B" stroke-width="0.65" stroke-dasharray="3 3" />
+    <polygon points="454.0,142.0 437.0,171.4 403.0,171.4 386.0,142.0 403.0,112.6 437.0,112.6" fill="none" stroke="#46423A" stroke-width="0.75" />
+    <polygon points="476.0,142.0 448.0,190.5 392.0,190.5 364.0,142.0 392.0,93.5 448.0,93.5" fill="none" stroke="#E6DFCE" stroke-width="1.25" stroke-linejoin="miter" />
+    <g class="core-datum">
+      <polygon points="468.0,142.0 444.0,183.6 396.0,183.6 372.0,142.0 396.0,100.4 444.0,100.4" fill="none" stroke="#6A907A" stroke-width="0.75" stroke-dasharray="6 5" />
+    </g>
+    <rect x="375.7" y="115.7" width="4.6" height="4.6" fill="#151412" stroke="#C94A38" stroke-width="1.0" />
+    <rect x="361.7" y="139.7" width="4.6" height="4.6" fill="#151412" stroke="#6A907A" stroke-width="1.0" />
+    <rect x="375.7" y="163.7" width="4.6" height="4.6" fill="#151412" stroke="#5A7EA6" stroke-width="1.0" />
+    <rect x="459.7" y="115.7" width="4.6" height="4.6" fill="#151412" stroke="#C94A38" stroke-width="1.0" />
+    <rect x="473.7" y="139.7" width="4.6" height="4.6" fill="#151412" stroke="#C94A38" stroke-width="1.0" />
+    <rect x="459.7" y="163.7" width="4.6" height="4.6" fill="#151412" stroke="#C94A38" stroke-width="1.0" />
+    <rect x="372" y="124" width="96" height="36" rx="0" fill="#151412" fill-opacity="0.96" stroke="#46423A" stroke-width="0.95" />
+    <path d="M 372 129 L 372 124 L 377 124 M 463 124 L 468 124 L 468 129 M 468 155 L 468 160 L 463 160 M 377 160 L 372 160 L 372 155" fill="none" stroke="#C94A38" stroke-width="1.15" />
+    <circle class="live-dot" cx="381.0" cy="135.5" r="2.1" fill="#6A907A" />
+    <text x="424" y="139" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#ECE6D6">CQL ENGINE</text>
+    <text x="420" y="152.5" text-anchor="middle" class="t-mono" font-size="9.5" letter-spacing="0.6" fill="#6A907A">CORRELATION</text>
+    <line x1="364" y1="202" x2="364" y2="226" stroke="#6A655B" stroke-width="0.55" />
+    <line x1="476" y1="202" x2="476" y2="226" stroke="#6A655B" stroke-width="0.55" />
+    <line x1="364" y1="223" x2="399" y2="223" stroke="#6A655B" stroke-width="0.6" />
+    <line x1="441" y1="223" x2="476" y2="223" stroke="#6A655B" stroke-width="0.6" />
+    <circle cx="364" cy="223" r="1.3" fill="#6A655B" />
+    <circle cx="476" cy="223" r="1.3" fill="#6A655B" />
+    <text x="420.0" y="226.2" text-anchor="middle" class="t-mono" font-size="9.5" fill="#6E695E">112.0</text>
+  </g>
+  <g aria-label="MITRE ATT&amp;CK High-Fidelity Detection Locks">
+    <path d="M 462 118 L 516 118 L 548 86 L 588 86" fill="none" stroke="#8F3528" stroke-width="0.9" stroke-opacity="0.52" />
+    <path class="lock-beam" d="M 462 118 L 516 118 L 548 86 L 588 86" pathLength="100" fill="none" stroke="#C94A38" stroke-width="1.25" stroke-dasharray="100" style="animation-delay: 0.0s;" />
+    <path class="sig-fast" d="M 462 118 L 516 118 L 548 86 L 588 86" pathLength="100" fill="none" stroke="#C94A38" stroke-width="1.85" stroke-linecap="round" stroke-dasharray="16 84" />
+    <g class="impact-reticle" style="animation-delay: 0.0s;">
+      <circle cx="600.0" cy="86.0" r="11.5" fill="none" stroke="#C94A38" stroke-width="0.95" />
+      <path d="M 590.0 80.5 L 590.0 76.0 L 594.5 76.0 M 605.5 76.0 L 610.0 76.0 L 610.0 80.5 M 610.0 91.5 L 610.0 96.0 L 605.5 96.0 M 594.5 96.0 L 590.0 96.0 L 590.0 91.5" fill="none" stroke="#C94A38" stroke-width="1.15" />
+    </g>
+    <rect x="594.5" y="80.5" width="11.0" height="11.0" fill="#151412" stroke="#C94A38" stroke-width="1.05" />
+    <polygon points="600.0,83.4 602.6,88.6 597.4,88.6" fill="#C94A38" />
+    <rect x="613.0" y="84.0" width="4.0" height="4.0" fill="#151412" stroke="#6A655B" stroke-width="0.8" />
+    <path class="callout-leader" d="M 617.0 86.0 L 642.0 86.0" pathLength="100" fill="none" stroke="#6A655B" stroke-width="0.75" stroke-dasharray="2.5 2.5" style="animation-delay: 0.15s;" />
+    <g class="callout-copy" style="animation-delay: 0.15s;">
+      <text x="648" y="84.5" class="t-mono" font-size="10.5" font-weight="700" fill="#ECE6D6"><tspan fill="#C94A38">C-01</tspan>  T1133</text>
+      <text x="648" y="97.5" class="t-mono" font-size="9.5" fill="#6E695E">VPN · IOC Correlation</text>
+    </g>
+    <path d="M 476 142 L 588 142" fill="none" stroke="#8F3528" stroke-width="0.9" stroke-opacity="0.52" />
+    <path class="lock-beam" d="M 476 142 L 588 142" pathLength="100" fill="none" stroke="#C94A38" stroke-width="1.25" stroke-dasharray="100" style="animation-delay: -0.25s;" />
+    <path class="sig-mid" d="M 476 142 L 588 142" pathLength="100" fill="none" stroke="#C94A38" stroke-width="1.85" stroke-linecap="round" stroke-dasharray="16 84" />
+    <g class="impact-reticle" style="animation-delay: -0.25s;">
+      <circle cx="600.0" cy="142.0" r="11.5" fill="none" stroke="#C94A38" stroke-width="0.95" />
+      <path d="M 590.0 136.5 L 590.0 132.0 L 594.5 132.0 M 605.5 132.0 L 610.0 132.0 L 610.0 136.5 M 610.0 147.5 L 610.0 152.0 L 605.5 152.0 M 594.5 152.0 L 590.0 152.0 L 590.0 147.5" fill="none" stroke="#C94A38" stroke-width="1.15" />
+    </g>
+    <rect x="594.5" y="136.5" width="11.0" height="11.0" fill="#151412" stroke="#C94A38" stroke-width="1.05" />
+    <rect x="597.4" y="139.4" width="5.2" height="5.2" fill="#ECE6D6" />
+    <rect x="613.0" y="140.0" width="4.0" height="4.0" fill="#151412" stroke="#6A655B" stroke-width="0.8" />
+    <path class="callout-leader" d="M 617.0 142.0 L 642.0 142.0" pathLength="100" fill="none" stroke="#6A655B" stroke-width="0.75" stroke-dasharray="2.5 2.5" style="animation-delay: 0.35s;" />
+    <g class="callout-copy" style="animation-delay: 0.35s;">
+      <text x="648" y="140.5" class="t-mono" font-size="10.5" font-weight="700" fill="#ECE6D6"><tspan fill="#C94A38">C-02</tspan>  T1078</text>
+      <text x="648" y="153.5" class="t-mono" font-size="9.5" fill="#6E695E">Entra ID · Risk Scoring</text>
+    </g>
+    <path d="M 462 166 L 516 166 L 548 198 L 588 198" fill="none" stroke="#8F3528" stroke-width="0.9" stroke-opacity="0.52" />
+    <path class="lock-beam" d="M 462 166 L 516 166 L 548 198 L 588 198" pathLength="100" fill="none" stroke="#C94A38" stroke-width="1.25" stroke-dasharray="100" style="animation-delay: -0.5s;" />
+    <path class="sig-slow" d="M 462 166 L 516 166 L 548 198 L 588 198" pathLength="100" fill="none" stroke="#C94A38" stroke-width="1.85" stroke-linecap="round" stroke-dasharray="16 84" />
+    <g class="impact-reticle" style="animation-delay: -0.5s;">
+      <circle cx="600.0" cy="198.0" r="11.5" fill="none" stroke="#C94A38" stroke-width="0.95" />
+      <path d="M 590.0 192.5 L 590.0 188.0 L 594.5 188.0 M 605.5 188.0 L 610.0 188.0 L 610.0 192.5 M 610.0 203.5 L 610.0 208.0 L 605.5 208.0 M 594.5 208.0 L 590.0 208.0 L 590.0 203.5" fill="none" stroke="#C94A38" stroke-width="1.15" />
+    </g>
+    <rect x="594.5" y="192.5" width="11.0" height="11.0" fill="#151412" stroke="#C94A38" stroke-width="1.05" />
+    <circle cx="600.0" cy="198.0" r="2.6" fill="#5A7EA6" />
+    <rect x="613.0" y="196.0" width="4.0" height="4.0" fill="#151412" stroke="#6A655B" stroke-width="0.8" />
+    <path class="callout-leader" d="M 617.0 198.0 L 642.0 198.0" pathLength="100" fill="none" stroke="#6A655B" stroke-width="0.75" stroke-dasharray="2.5 2.5" style="animation-delay: 0.55s;" />
+    <g class="callout-copy" style="animation-delay: 0.55s;">
+      <text x="648" y="196.5" class="t-mono" font-size="10.5" font-weight="700" fill="#ECE6D6"><tspan fill="#C94A38">C-03</tspan>  T1547.001</text>
+      <text x="648" y="209.5" class="t-mono" font-size="9.5" fill="#6E695E">ClickFix · RunMRU TTP</text>
+    </g>
+  </g>
+  <line x1="28" y1="242" x2="812" y2="242" stroke="#23211D" stroke-width="0.6" />
+  <g aria-label="Editorial Manifesto">
+    <text x="28" y="268" class="t-mono" font-size="14.5" fill="#ECE6D6">Production Falcon NG-SIEM detections &amp; lookups.</text>
+    <text x="28" y="289" class="t-mono" font-size="14.5" fill="#ECE6D6">High-fidelity CQL rules for threat hunting and SOC engineering.</text>
+    <text x="28" y="314.0" class="t-mono" font-size="10.5" fill="#7A7468">NLx64 Research Lab · CrowdStrike LATAM Invited Session (Aug 2025)</text>
+  </g>
+  <g aria-label="ATT&amp;CK Technique Legend">
+    <polygon points="582.0,307.1 585.2,313.6 578.8,313.6" fill="#C94A38" />
+    <text x="590" y="314.0" class="t-mono" font-size="10.5" fill="#B8B0A0">T1133</text>
+    <rect x="642.9" y="307.3" width="6.2" height="6.2" fill="#ECE6D6" />
+    <text x="654" y="314.0" class="t-mono" font-size="10.5" fill="#B8B0A0">T1078</text>
+    <circle cx="710.0" cy="310.4" r="3.2" fill="#5A7EA6" />
+    <text x="718" y="314.0" class="t-mono" font-size="10.5" fill="#B8B0A0">T1547.001</text>
+  </g>
+</svg>

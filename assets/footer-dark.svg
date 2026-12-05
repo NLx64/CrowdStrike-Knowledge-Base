@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="56" viewBox="0 0 840 56" role="img" aria-label="NLx64 Research Lab — CrowdStrike NG-SIEM Knowledge Base Footer">
+  <title>NLx64 Research Lab — CrowdStrike NG-SIEM Knowledge Base Footer</title>
+  <desc>Benihime vermilion monogram divider and architectural colophon.</desc>
+  <style><![CDATA[
+.t-sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .t-display { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums; }
+@keyframes benihimeMonogramPulse {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+      .benihime-monogram {
+        animation: benihimeMonogramPulse 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .benihime-monogram {
+          opacity: 1 !important;
+        }
+      }
+  ]]></style>
+  <rect x="0" y="0" width="840" height="56" rx="0" fill="#151412" />
+  <rect x="0.5" y="0.5" width="839" height="55" rx="0" fill="none" stroke="#23211D" stroke-width="1" />
+  <g aria-hidden="true">
+    <circle cx="10" cy="10" r="2.0" fill="none" stroke="#46423A" stroke-width="0.7" />
+    <path d="M 6.0 10 L 14.0 10 M 10 6.0 L 10 14.0" stroke="#46423A" stroke-width="0.7" />
+    <circle cx="830" cy="10" r="2.0" fill="none" stroke="#46423A" stroke-width="0.7" />
+    <path d="M 826.0 10 L 834.0 10 M 830 6.0 L 830 14.0" stroke="#46423A" stroke-width="0.7" />
+    <circle cx="10" cy="46" r="2.0" fill="none" stroke="#46423A" stroke-width="0.7" />
+    <path d="M 6.0 46 L 14.0 46 M 10 42.0 L 10 50.0" stroke="#46423A" stroke-width="0.7" />
+    <circle cx="830" cy="46" r="2.0" fill="none" stroke="#46423A" stroke-width="0.7" />
+    <path d="M 826.0 46 L 834.0 46 M 830 42.0 L 830 50.0" stroke="#46423A" stroke-width="0.7" />
+  </g>
+  <g aria-hidden="true">
+    <line x1="48" y1="17" x2="390" y2="17" stroke="#2E2B26" stroke-width="0.7" />
+    <line x1="450" y1="17" x2="792" y2="17" stroke="#2E2B26" stroke-width="0.7" />
+    <line x1="48" y1="14.5" x2="48" y2="19.5" stroke="#46423A" stroke-width="0.7" />
+    <line x1="792" y1="14.5" x2="792" y2="19.5" stroke="#46423A" stroke-width="0.7" />
+  </g>
+  <g class="benihime-monogram" aria-label="Benihime Monogram">
+    <polygon points="406.5,13.2 410.3,17.0 406.5,20.8 402.7,17.0" fill="none" stroke="#C94A38" stroke-width="0.95" />
+    <circle cx="406.5" cy="17.0" r="1.2" fill="#C94A38" />
+    <text x="415.5" y="20.4" class="t-mono" font-size="10" letter-spacing="1.0" fill="#C94A38">紅姫</text>
+  </g>
+  <text x="420" y="40" text-anchor="middle" class="t-mono" font-size="10" letter-spacing="1.2" fill="#7A7468">NLX64 RESEARCH LAB  ·  CROWDSTRIKE NG-SIEM KNOWLEDGE BASE  ·  MIT</text>
+</svg>
