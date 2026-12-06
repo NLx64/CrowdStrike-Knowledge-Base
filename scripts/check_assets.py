@@ -19,6 +19,7 @@ ASSETS_DIR = REPO_ROOT / "assets"
 README_PATH = REPO_ROOT / "README.md"
 
 MAX_SVG_BYTES = 55_000
+MAX_SECTION_BAR_BYTES = 5_000
 MIN_INFINITE_DURATION_SECONDS = 6.0
 MIN_FONT_SIZE = 9.5
 
@@ -26,6 +27,10 @@ EXPECTED_SPECS: dict[str, tuple[int, int]] = {
     "hero": (840, 384),
     "about-cql": (840, 346),
     "footer": (840, 56),
+    "sec-sobre": (840, 34),
+    "sec-live": (840, 34),
+    "sec-regras": (840, 34),
+    "sec-uso": (840, 34),
     "nav-live-session": (174, 30),
     "nav-detection-rules": (174, 30),
     "nav-lookups-csv": (174, 30),
@@ -35,6 +40,13 @@ EXPECTED_SPECS: dict[str, tuple[int, int]] = {
     "nav-cybersec-skills": (174, 30),
     "nav-linkedin": (174, 30),
 }
+
+REQUIRED_NAV_ANCHORS: tuple[str, ...] = (
+    "live-session",
+    "regras-de-detecção",
+    "arquivos-de-lookup",
+    "como-usar",
+)
 
 BANNED_README_DOMAINS: tuple[str, ...] = (
     "shields.io",
@@ -64,8 +76,10 @@ LIGHT_MEDIA_RE = re.compile(r"prefers-color-scheme\s*:\s*light", re.IGNORECASE)
 ASSET_MODULE_RE = re.compile(r"^\./assets/([a-z0-9_-]+)-(dark|light)\.svg$")
 MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)")
 HTML_HREF_RE = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+HTML_ANCHOR_ID_RE = re.compile(r"""<a\b[^>]*\bid\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
 MD_HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.MULTILINE)
+PLAIN_H2_RE = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
 
 
 class _PictureParser(HTMLParser):
@@ -206,9 +220,10 @@ def _check_single_svg(mod: str, theme: str, expected_w: int, expected_h: int) ->
         return [f"{rel}: expected SVG asset does not exist"]
 
     raw_bytes = svg_path.read_bytes()
-    if len(raw_bytes) >= MAX_SVG_BYTES:
+    size_limit = MAX_SECTION_BAR_BYTES if mod.startswith("sec-") else MAX_SVG_BYTES
+    if len(raw_bytes) >= size_limit:
         violations.append(
-            f"{rel}: file size {len(raw_bytes)} bytes exceeds limit ({MAX_SVG_BYTES} bytes)"
+            f"{rel}: file size {len(raw_bytes)} bytes exceeds limit ({size_limit} bytes)"
         )
 
     content = raw_bytes.decode("utf-8", errors="replace")
@@ -345,8 +360,10 @@ def check_svgs() -> list[str]:
 def _check_relative_target(
     target: str,
     context: str,
-    heading_slugs: set[str],
+    valid_anchors: set[str],
     violations: list[str],
+    *,
+    explicit_anchor_ids: set[str] | None = None,
 ) -> None:
     cleaned = target.strip()
     if not cleaned:
@@ -362,9 +379,15 @@ def _check_relative_target(
 
     if cleaned.startswith("#"):
         slug = cleaned[1:]
-        if slug not in heading_slugs:
+        if explicit_anchor_ids is not None:
+            if slug not in explicit_anchor_ids:
+                violations.append(
+                    f"README.md ({context}): fragment '#{slug}' must target an explicit <a id=\"{slug}\"> tag "
+                    f"(found ids: {sorted(explicit_anchor_ids)})"
+                )
+        elif slug not in valid_anchors:
             violations.append(
-                f"README.md ({context}): broken anchor '#{slug}' (valid slugs: {sorted(heading_slugs)})"
+                f"README.md ({context}): broken anchor '#{slug}' (valid anchors: {sorted(valid_anchors)})"
             )
         return
 
@@ -391,9 +414,16 @@ def check_readme() -> list[str]:
     for domain in BANNED_README_DOMAINS:
         if domain in lower:
             violations.append(f"README.md: banned external badge/widget domain '{domain}' detected")
+    if "紅姫" in content or "benihime" in lower:
+        violations.append("README.md: profile-only Benihime/紅姫 motif must not appear in CrowdStrike-Knowledge-Base")
 
-    # Extract valid GitHub heading slugs (outside fenced code blocks)
+    # Extract valid GitHub heading slugs and explicit <a id="..."> anchors (outside fenced code blocks)
     no_code = FENCED_CODE_RE.sub("", content)
+    for h2_match in PLAIN_H2_RE.finditer(no_code):
+        violations.append(
+            f"README.md: plain '##' heading '{h2_match.group(1)}' should use an architectural section bar"
+        )
+
     heading_slugs: set[str] = set()
     slug_counts: dict[str, int] = {}
     for m in MD_HEADING_RE.finditer(no_code):
@@ -404,6 +434,16 @@ def check_readme() -> list[str]:
         slug = base_slug if count == 0 else f"{base_slug}-{count}"
         slug_counts[base_slug] = count + 1
         heading_slugs.add(slug)
+
+    explicit_anchor_ids: set[str] = {
+        m.group(1).strip() for m in HTML_ANCHOR_ID_RE.finditer(no_code) if m.group(1).strip()
+    }
+    for req_id in REQUIRED_NAV_ANCHORS:
+        if req_id not in explicit_anchor_ids:
+            violations.append(
+                f"README.md: missing required explicit anchor <a id=\"{req_id}\"></a> for nav tile"
+            )
+    valid_anchors = heading_slugs | explicit_anchor_ids
 
     # Validate <picture> blocks
     picture_blocks = PICTURE_BLOCK_RE.findall(content)
@@ -485,11 +525,17 @@ def check_readme() -> list[str]:
     for m in MD_LINK_RE.finditer(no_code):
         label = m.group(1).strip()
         target = m.group(2).strip()
-        _check_relative_target(target, f"md link [{label}]", heading_slugs, violations)
+        _check_relative_target(target, f"md link [{label}]", valid_anchors, violations)
 
     for m in HTML_HREF_RE.finditer(no_code):
         target = m.group(1).strip()
-        _check_relative_target(target, f"html href='{target}'", heading_slugs, violations)
+        _check_relative_target(
+            target,
+            f"html href='{target}'",
+            valid_anchors,
+            violations,
+            explicit_anchor_ids=explicit_anchor_ids,
+        )
 
     return violations
 
