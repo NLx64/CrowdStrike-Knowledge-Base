@@ -117,52 +117,6 @@ MOTION = {
 
 
 @dataclass(frozen=True)
-class SectionBarSpec:
-    slug: str
-    code: str
-    title: str
-    meta: str
-    glyph: str
-    accent: str
-
-
-SECTION_BARS: tuple[SectionBarSpec, ...] = (
-    SectionBarSpec(
-        slug="sec-sobre",
-        code="SEC-01",
-        title="SOBRE & ANATOMIA CQL",
-        meta="FALCON LOGSCALE · SOC READY",
-        glyph="triangle",
-        accent="vermilion",
-    ),
-    SectionBarSpec(
-        slug="sec-live",
-        code="SEC-02",
-        title="LIVE SESSION · CASOS CQL",
-        meta="T1133 · T1078 · T1547.001",
-        glyph="square",
-        accent="sage",
-    ),
-    SectionBarSpec(
-        slug="sec-regras",
-        code="SEC-03",
-        title="REGRAS & LOOKUPS",
-        meta="ENDPOINT · IDENTITY · 25 UA CSV",
-        glyph="circle",
-        accent="slate",
-    ),
-    SectionBarSpec(
-        slug="sec-uso",
-        code="SEC-04",
-        title="COMO USAR NO NG-SIEM",
-        meta="UPLOAD → TESTE → CORRELATION",
-        glyph="triangle",
-        accent="vermilion",
-    ),
-)
-
-
-@dataclass(frozen=True)
 class NavTileSpec:
     slug: str
     label: str
@@ -1367,76 +1321,7 @@ def render_about_cql(palette: ThemePalette) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 3. SLIM ARCHITECTURAL SECTION HEADER BARS (840 x 34, rx="0")
-# ---------------------------------------------------------------------------
-def render_section_bar(
-    code: str,
-    title: str,
-    meta: str,
-    glyph: str,
-    accent: str,
-    palette: ThemePalette,
-) -> str:
-    w, h = 840, 34
-    accent_c = resolve_accent(palette, accent)
-
-    style_css = f"""
-      @keyframes secTraceGlide {{
-        from {{ stroke-dashoffset: 844; }}
-        to {{ stroke-dashoffset: 0; }}
-      }}
-      .sec-trace {{
-        animation: secTraceGlide {MOTION["scan_duration"]} {EASE_IN_OUT} infinite;
-      }}
-    """.strip()
-
-    reduced_motion_rules = """
-        .sec-trace {
-          stroke-dashoffset: 400 !important;
-        }
-    """.strip()
-
-    body = "\n".join(
-        [
-            f'  <rect x="0" y="0" width="{w}" height="{h}" rx="0" fill="{palette.bg_canvas}" />',
-            f'  <rect x="0.4" y="0.4" width="{w - 0.8:.1f}" height="{h - 0.8:.1f}" rx="0" '
-            f'fill="none" stroke="{palette.rule_subtle}" stroke-width="0.8" />',
-            f'  <rect x="0" y="0" width="2.5" height="{h}" rx="0" fill="{accent_c}" />',
-            # Delicate 5px corner registration ticks
-            '  <g aria-hidden="true">',
-            f'    <path d="M 2.5 0.4 L 7.5 0.4 M 2.5 {h - 0.4:.1f} L 7.5 {h - 0.4:.1f} '
-            f'M {w - 5.4:.1f} 0.4 L {w - 0.4:.1f} 0.4 L {w - 0.4:.1f} 5.4 '
-            f'M {w - 5.4:.1f} {h - 0.4:.1f} L {w - 0.4:.1f} {h - 0.4:.1f} L {w - 0.4:.1f} {h - 5.4:.1f}" '
-            f'fill="none" stroke="{palette.line_secondary}" stroke-width="0.8" />',
-            render_glyph(glyph, 21.0, 17.0, 6.0, accent_c),
-            "  </g>",
-            f'  <text x="34" y="20.8" class="t-mono" font-size="11.5" font-weight="700" '
-            f'letter-spacing="1.4" fill="{palette.ink_primary}">'
-            f'<tspan font-size="10" font-weight="600" letter-spacing="0.8" fill="{palette.ink_muted}">{esc(code)}</tspan>'
-            f'<tspan font-size="10.5" font-weight="700" letter-spacing="0.4" fill="{accent_c}">\u00a0\u00a0//\u00a0\u00a0</tspan>'
-            f'{esc(title)}</text>',
-            f'  <text x="822" y="20.5" text-anchor="end" class="t-mono" font-size="10" '
-            f'letter-spacing="0.65" fill="{palette.ink_muted}">{esc(meta)}</text>',
-            f'  <line class="sec-trace" x1="2.5" y1="33" x2="{w - 0.5:.1f}" y2="33" pathLength="844" '
-            f'stroke="{accent_c}" stroke-width="1.2" stroke-opacity="0.78" '
-            f'stroke-dasharray="44 800" aria-hidden="true" />',
-        ]
-    )
-
-    return svg_document(
-        width=w,
-        height=h,
-        title=f"{code} // {title} — {meta}",
-        desc=f"Architectural section header bar for {title} ({meta}).",
-        style_css=style_css,
-        defs_body="",
-        body=body,
-        reduced_motion_rules=reduced_motion_rules,
-    )
-
-
-# ---------------------------------------------------------------------------
-# 4. CLICKABLE ARCHITECTURAL NAV TILES (174 x 30, rx="0")
+# 3. CLICKABLE ARCHITECTURAL NAV TILES (174 x 30, rx="0")
 # ---------------------------------------------------------------------------
 def render_nav_tile(tile: NavTileSpec, palette: ThemePalette) -> str:
     w, h = 174, 30
@@ -1479,7 +1364,7 @@ def render_nav_tile(tile: NavTileSpec, palette: ThemePalette) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 5. FOOTER PLATE (840 x 56)
+# 4. FOOTER PLATE (840 x 56)
 #    ORIGINAL TARGET / RETICLE CROSSHAIR SEAL [⌖] (REPO-SPECIFIC COLOPHON)
 # ---------------------------------------------------------------------------
 def render_footer(palette: ThemePalette) -> str:
@@ -1561,20 +1446,6 @@ def build_all() -> list[Path]:
             (f"about-cql-{palette.name}.svg", render_about_cql(palette)),
             (f"footer-{palette.name}.svg", render_footer(palette)),
         ]
-        for sec in SECTION_BARS:
-            targets.append(
-                (
-                    f"{sec.slug}-{palette.name}.svg",
-                    render_section_bar(
-                        code=sec.code,
-                        title=sec.title,
-                        meta=sec.meta,
-                        glyph=sec.glyph,
-                        accent=sec.accent,
-                        palette=palette,
-                    ),
-                )
-            )
         for tile in NAV_TILES:
             targets.append((f"{tile.slug}-{palette.name}.svg", render_nav_tile(tile, palette)))
 

@@ -14,14 +14,7 @@
 
 </div>
 
-<p align="center">
-  <a id="sobre"></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-sobre-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/sec-sobre-light.svg" />
-    <img alt="SEC-01 // SOBRE &amp; ANATOMIA CQL — FALCON LOGSCALE · SOC READY" src="./assets/sec-sobre-dark.svg" width="840" height="34" />
-  </picture>
-</p>
+## Sobre este Repositório
 
 Este repositório é uma **central de conhecimento** dedicada ao **CrowdStrike Falcon NG-SIEM**, contendo regras de detecção avançadas escritas em **CrowdStrike Query Language (CQL)** e arquivos de lookup para enriquecimento de eventos. O conteúdo foi desenvolvido com foco em cenários reais de **threat hunting** e **detection engineering**, combinando `ioc:lookup()`, `match("user-agent-blacklist.csv")` e padrões cirúrgicos `RunMRU` para transformar ruído bruto em alertas acionáveis para o SOC.
 
@@ -33,103 +26,16 @@ Este repositório é uma **central de conhecimento** dedicada ao **CrowdStrike F
   </picture>
 </p>
 
-#### Destaques
+### Destaques
 
 - **Regras de Alta Fidelidade** — Desenvolvidas para minimizar falsos positivos e gerar contexto acionável para o SOC
 - **Multi-vetor** — Cobertura integrada de telemetria de endpoint (EDR), identidade (Entra ID) e rede/perímetro (VPN)
 - **Produção-Ready** — Consultas testadas, estruturadas e prontas para homologação e conversão em Correlation Rules
 - **Documentação Rica** — Cada regra e lookup inclui comentários detalhados, lógica de risco e mapeamento MITRE ATT&CK
 
-<p align="center">
-  <a id="live-session"></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-live-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/sec-live-light.svg" />
-    <img alt="SEC-02 // LIVE SESSION · CASOS CQL — T1133 · T1078 · T1547.001" src="./assets/sec-live-dark.svg" width="840" height="34" />
-  </picture>
-</p>
+---
 
-Consultas desenvolvidas e apresentadas durante **participação especial em live sobre CrowdStrike NG-SIEM** (*CrowdStrike LATAM Invited Session — Agosto 2025*), demonstrando casos de uso práticos de **Detection Engineering**. Consulte também as [notas completas da sessão](live-sessions/ng-siem-presentation-2025/README.md).
-
-#### Casos Demonstrados
-
-| Case | Regra | Estratégia | Fonte de Dados | MITRE ATT&CK |
-|------|-------|------------|----------------|--------------|
-| `01` | [VPN Malicious IP](live-sessions/ng-siem-presentation-2025/case-01-vpn-malicious-ip.cql) | Correlação com IOCs | Checkpoint Connectra VPN | `T1133` |
-| `02` | [Entra ID Suspicious Behavior](live-sessions/ng-siem-presentation-2025/case-02-entra-id-suspicious.cql) | Classificação Contextual | Microsoft Entra ID + Lookup CSV | `T1078` |
-| `03` | [ClickFix LummaStealer](live-sessions/ng-siem-presentation-2025/case-03-clickfix-lummastealer.cql) | Precisão Cirúrgica | CrowdStrike Falcon EDR (`RunMRU`) | `T1547.001` |
-
-#### Estratégias de Detecção
-
-| Estratégia | Descrição | Aplicação |
-|------------|-----------|-----------|
-| **Correlação com IOCs** | Enriquecimento de eventos com threat intelligence (`ioc:lookup`) | VPN + IP Malicioso (`Case 01`) |
-| **Classificação Contextual** | Análise multi-dimensional (MFA, geo, Conditional Access, User-Agent) para scoring de risco | Login Entra ID (`Case 02`) |
-| **Precisão Cirúrgica** | Detecção de TTPs específicas de evasão e manipulação de registro `RunMRU` | ClickFix / LummaStealer (`Case 03`) |
-
-<p align="center">
-  <a id="regras-de-detecção"></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-regras-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/sec-regras-light.svg" />
-    <img alt="SEC-03 // REGRAS &amp; LOOKUPS — ENDPOINT · IDENTITY · 25 UA CSV" src="./assets/sec-regras-dark.svg" width="840" height="34" />
-  </picture>
-</p>
-
-Estrutura organizada por domínio para contribuição e manutenção de novas regras CQL (consulte o [guia de padronização e criticidade](detection-rules/README.md)):
-
-| Categoria | Descrição | Fontes de Dados |
-|-----------|-----------|-----------------|
-| [Endpoint](detection-rules/endpoint/) | Detecções baseadas em telemetria EDR | CrowdStrike Falcon Sensor |
-| [Identity](detection-rules/identity/) | Detecções de comportamento de identidade | Microsoft Entra ID, Okta |
-| [Network](detection-rules/network/) | Detecções de rede e perímetro | VPN, Firewall, Proxy |
-
-#### <a id="arquivos-de-lookup"></a>Arquivos de Lookup
-
-Os arquivos de lookup são utilizados via operador `match()` no LogScale CQL para enriquecer eventos com contexto e severidade (veja detalhes em [lookups/README.md](lookups/README.md)):
-
-| Arquivo | Descrição | Colunas | Uso |
-|---------|-----------|---------|-----|
-| [user-agent-blacklist.csv](lookups/user-agent-blacklist.csv) | Lista curada de 25 User-Agents maliciosos | `Vendor.properties.userAgent`, `Category`, `Severity` | Detecção de ferramentas ofensivas, password spraying, AiTM, cryptojacking, traitorware e TeamFiltration |
-
-<p align="center">
-  <a id="como-usar"></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/sec-uso-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/sec-uso-light.svg" />
-    <img alt="SEC-04 // COMO USAR NO NG-SIEM — UPLOAD → TESTE → CORRELATION" src="./assets/sec-uso-dark.svg" width="840" height="34" />
-  </picture>
-</p>
-
-#### Pré-requisitos
-
-- Acesso ao **CrowdStrike Falcon NG-SIEM**
-- Fontes de dados configuradas conforme a regra desejada (Checkpoint Connectra VPN, Microsoft Entra ID ou CrowdStrike Falcon Sensor)
-
-#### Implementação
-
-1. **Upload dos Lookups**
-
-   ```text
-   Console NG-SIEM → Settings → Lookup Files → Upload
-   ```
-
-   Importe [`lookups/user-agent-blacklist.csv`](lookups/user-agent-blacklist.csv) antes de executar regras dependentes de enriquecimento de User-Agent.
-
-2. **Teste das Regras**
-   - Copie o código CQL da regra desejada
-   - Execute na interface de busca com período limitado
-   - Valide os resultados e ajuste exclusões/thresholds antes de criar alertas
-
-3. **Criação de Correlation Rules**
-   - Após validação, crie uma Correlation Rule no NG-SIEM
-   - Configure janelas de agregação e thresholds apropriados ao ambiente
-   - Defina ações de resposta e severidade no fluxo do SOC
-
-> **Importante:** Sempre execute as regras em ambiente de homologação antes de produção.
-
-<details>
-<summary>Estrutura do Repositório</summary>
+## Estrutura do Repositório
 
 ```text
 CrowdStrike-Knowledge-Base/
@@ -153,12 +59,82 @@ CrowdStrike-Knowledge-Base/
 └── README.md
 ```
 
-</details>
+---
 
-<details>
-<summary>Roadmap, Contribuição &amp; Licença MIT</summary>
+## Live Session
 
-#### Roadmap
+Consultas desenvolvidas e apresentadas durante **participação especial em live sobre CrowdStrike NG-SIEM** (*CrowdStrike LATAM Invited Session — Agosto 2025*), demonstrando casos de uso práticos de **Detection Engineering**. Consulte também as [notas completas da sessão](live-sessions/ng-siem-presentation-2025/README.md).
+
+### Casos Demonstrados
+
+| Case | Regra | Estratégia | Fonte de Dados | MITRE ATT&CK |
+|------|-------|------------|----------------|--------------|
+| `01` | [VPN Malicious IP](live-sessions/ng-siem-presentation-2025/case-01-vpn-malicious-ip.cql) | Correlação com IOCs | Checkpoint Connectra VPN | `T1133` |
+| `02` | [Entra ID Suspicious Behavior](live-sessions/ng-siem-presentation-2025/case-02-entra-id-suspicious.cql) | Classificação Contextual | Microsoft Entra ID + Lookup CSV | `T1078` |
+| `03` | [ClickFix LummaStealer](live-sessions/ng-siem-presentation-2025/case-03-clickfix-lummastealer.cql) | Precisão Cirúrgica | CrowdStrike Falcon EDR (`RunMRU`) | `T1547.001` |
+
+### Estratégias de Detecção
+
+| Estratégia | Descrição | Aplicação |
+|------------|-----------|-----------|
+| **Correlação com IOCs** | Enriquecimento de eventos com threat intelligence (`ioc:lookup`) | VPN + IP Malicioso (`Case 01`) |
+| **Classificação Contextual** | Análise multi-dimensional (MFA, geo, Conditional Access, User-Agent) para scoring de risco | Login Entra ID (`Case 02`) |
+| **Precisão Cirúrgica** | Detecção de TTPs específicas de evasão e manipulação de registro `RunMRU` | ClickFix / LummaStealer (`Case 03`) |
+
+---
+
+## Regras de Detecção
+
+Estrutura organizada por domínio para contribuição e manutenção de novas regras CQL (consulte o [guia de padronização e criticidade](detection-rules/README.md)):
+
+| Categoria | Descrição | Fontes de Dados |
+|-----------|-----------|-----------------|
+| [Endpoint](detection-rules/endpoint/) | Detecções baseadas em telemetria EDR | CrowdStrike Falcon Sensor |
+| [Identity](detection-rules/identity/) | Detecções de comportamento de identidade | Microsoft Entra ID, Okta |
+| [Network](detection-rules/network/) | Detecções de rede e perímetro | VPN, Firewall, Proxy |
+
+---
+
+## Arquivos de Lookup
+
+Os arquivos de lookup são utilizados via operador `match()` no LogScale CQL para enriquecer eventos com contexto e severidade (veja detalhes em [lookups/README.md](lookups/README.md)):
+
+| Arquivo | Descrição | Colunas | Uso |
+|---------|-----------|---------|-----|
+| [user-agent-blacklist.csv](lookups/user-agent-blacklist.csv) | Lista curada de 25 User-Agents maliciosos | `Vendor.properties.userAgent`, `Category`, `Severity` | Detecção de ferramentas ofensivas, password spraying, AiTM, cryptojacking, traitorware e TeamFiltration |
+
+---
+
+## Como Usar
+
+### Pré-requisitos
+
+- Acesso ao **CrowdStrike Falcon NG-SIEM**
+- Fontes de dados configuradas conforme a regra desejada (Checkpoint Connectra VPN, Microsoft Entra ID ou CrowdStrike Falcon Sensor)
+
+### Implementação
+
+1. **Upload dos Lookups**
+   ```text
+   Console NG-SIEM → Settings → Lookup Files → Upload
+   ```
+   Importe [`lookups/user-agent-blacklist.csv`](lookups/user-agent-blacklist.csv) antes de executar regras dependentes de enriquecimento de User-Agent.
+
+2. **Teste das Regras**
+   - Copie o código CQL da regra desejada
+   - Execute na interface de busca com período limitado
+   - Valide os resultados e ajuste exclusões/thresholds antes de criar alertas
+
+3. **Criação de Correlation Rules**
+   - Após validação, crie uma Correlation Rule no NG-SIEM
+   - Configure janelas de agregação e thresholds apropriados ao ambiente
+   - Defina ações de resposta e severidade no fluxo do SOC
+
+> **Importante:** Sempre execute as regras em ambiente de homologação antes de produção.
+
+---
+
+## Roadmap
 
 - [ ] Adicionar mais regras de detecção de endpoint
 - [ ] Criar seção de threat hunting queries
@@ -166,7 +142,9 @@ CrowdStrike-Knowledge-Base/
 - [ ] Documentar playbooks de resposta
 - [ ] Expandir cobertura MITRE ATT&CK
 
-#### Contribuindo
+---
+
+## Contribuindo
 
 Contribuições são bem-vindas!
 
@@ -174,22 +152,13 @@ Contribuições são bem-vindas!
 2. Crie uma branch para sua feature
 3. Envie um Pull Request com descrição detalhada
 
-#### Licença
+---
+
+## Licença
 
 Este projeto está licenciado sob a [MIT License](LICENSE).
 
-</details>
-
-<details>
-<summary>Reproduzir e Verificar Assets Determinísticos</summary>
-
-As placas SVG dual-theme (`assets/*-{dark,light}.svg`) são geradas localmente em Python stdlib sem dependências externas ou serviços de badges.
-
-```bash
-python3 scripts/build_assets.py && python3 scripts/check_assets.py
-```
-
-</details>
+---
 
 <div align="center">
 
@@ -206,3 +175,14 @@ python3 scripts/build_assets.py && python3 scripts/check_assets.py
 </p>
 
 </div>
+
+<details>
+<summary>Reproduzir e Verificar Assets Determinísticos</summary>
+
+As placas SVG dual-theme (`assets/*-{dark,light}.svg`) são geradas localmente em Python stdlib sem dependências externas ou serviços de badges.
+
+```bash
+python3 scripts/build_assets.py && python3 scripts/check_assets.py
+```
+
+</details>
